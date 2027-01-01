@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
-// Notices that `build.license` leaves out: a NOTICE file and a copied font.
+// Notices that `build.license` leaves out: a NOTICE file, a copied font and icon.
 const NOTICES = [
   "node_modules/echarts/NOTICE",
   "node_modules/echarts/licenses/LICENSE-d3",
   "src/shared/kit/ui/theme/fonts/LICENSE.txt",
+  "src/ui/feather-license.txt",
 ];
 
 const notices = (): Plugin => ({
