@@ -1,0 +1,12 @@
+.kit-back-button {
+  width: fit-content;
+  max-width: 100%;
+  gap: var(--kit-space-2);
+  overflow-wrap: anywhere;
+  text-align: start;
+  white-space: normal;
+}
+
+.kit-back-button > svg {
+  flex: none;
+}

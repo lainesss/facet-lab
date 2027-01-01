@@ -1,0 +1,316 @@
+/* The header follows the kit theme: a project rethemes it in app/kit-theme.css. */
+:where(:root) {
+  --kit-header-surface: var(--kit-surface-2);
+  --kit-header-border: var(--kit-border-2);
+  --kit-header-border-strong: var(--kit-border-3);
+  --kit-header-text: var(--kit-text-primary);
+  --kit-header-text-secondary: var(--kit-text-secondary);
+  --kit-header-text-muted: var(--kit-text-muted);
+  --kit-header-control: var(--kit-surface-4);
+  --kit-header-focus: var(--kit-border-focus);
+  --kit-header-danger: var(--kit-danger-text);
+  --kit-header-font: var(--kit-font);
+
+  /* The medium weight of the theme; see theme.css. */
+  --kit-header-font-weight: var(--kit-font-weight-medium);
+}
+
+.kit-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid var(--kit-header-border);
+  background: var(--kit-header-surface);
+  color: var(--kit-header-text);
+  font-family: var(--kit-header-font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.kit-header button {
+  box-sizing: border-box;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.kit-header-inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 1540px;
+  min-height: 66px;
+  margin: 0 auto;
+  padding: 14px 30px;
+}
+
+.kit-header .kit-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kit-header-text);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.kit-header .kit-header-brand:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--kit-header-focus);
+  outline-offset: 4px;
+}
+
+.kit-header-brand-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.kit-header-brand-copy {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+
+.kit-header-navigation {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.kit-header .kit-header-nav-button {
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--kit-header-text-muted);
+  font-weight: var(--kit-header-font-weight);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kit-header .kit-header-nav-button:hover,
+.kit-header .kit-header-nav-button[aria-current="page"] {
+  color: var(--kit-header-text);
+}
+
+.kit-header .kit-header-nav-button:focus-visible {
+  outline: 2px solid var(--kit-header-focus);
+  outline-offset: 4px;
+}
+
+.kit-header-account {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+}
+
+.kit-profile-menu {
+  position: relative;
+}
+
+.kit-header .kit-profile-menu-trigger {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--kit-header-control);
+  color: var(--kit-header-text-muted);
+  font-size: 12px;
+  font-weight: var(--kit-header-font-weight);
+}
+
+.kit-header .kit-profile-menu-trigger:hover {
+  border-color: var(--kit-header-border-strong);
+}
+
+.kit-header .kit-profile-menu-trigger:focus-visible {
+  outline: 2px solid var(--kit-header-focus);
+  outline-offset: 3px;
+}
+
+.kit-profile-menu-dropdown {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 12px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  width: min(240px, calc(100vw - 36px));
+  padding: 7px;
+  border: 1px solid var(--kit-header-border);
+  border-radius: 10px;
+  background: var(--kit-header-surface);
+  box-shadow: 0 8px 30px rgb(36 37 49 / 8%);
+}
+
+.kit-header .kit-header-nav-button:active,
+.kit-header .kit-profile-menu-item:active {
+  transform: translateY(1px);
+}
+
+.kit-profile-menu-user {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+}
+
+.kit-profile-menu-user strong {
+  font-weight: var(--kit-header-font-weight);
+  overflow-wrap: anywhere;
+}
+
+.kit-profile-menu-user span {
+  color: var(--kit-header-text-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.kit-header .kit-profile-menu-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--kit-header-text-secondary);
+  font-weight: var(--kit-header-font-weight);
+  line-height: 1.2;
+}
+
+.kit-header .kit-profile-menu-sign-out {
+  color: var(--kit-header-danger);
+}
+
+.kit-header .kit-profile-menu-item:hover {
+  border-color: var(--kit-header-border);
+  background: var(--kit-header-control);
+  color: var(--kit-header-text);
+}
+
+.kit-header .kit-profile-menu-item:focus-visible {
+  outline: 2px solid var(--kit-header-focus);
+  outline-offset: 2px;
+}
+
+.kit-profile-menu-separator {
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--kit-header-border);
+}
+
+.kit-header .kit-header-menu-toggle {
+  display: none;
+}
+
+/* Narrow screens: brand, then the menu button and the account at the end. */
+@media (width <= 820px) {
+  .kit-header-inner {
+    gap: var(--kit-space-3);
+    min-height: 64px;
+    padding: 10px 18px;
+  }
+
+  /* A bare icon: the 44px box is only the touch target. */
+  .kit-header .kit-header-menu-toggle {
+    display: grid;
+    width: var(--kit-control-height-lg);
+    height: var(--kit-control-height-lg);
+    margin-left: auto;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: var(--kit-radius-md);
+    background: transparent;
+    color: var(--kit-header-text-secondary);
+  }
+
+  .kit-header .kit-header-menu-toggle[aria-expanded="true"] {
+    background: var(--kit-header-control);
+    color: var(--kit-header-text);
+  }
+
+  .kit-header .kit-header-menu-toggle:focus-visible {
+    outline: 2px solid var(--kit-header-focus);
+    outline-offset: 2px;
+  }
+
+  .kit-header-account:has(> .kit-button) {
+    gap: var(--kit-space-2);
+  }
+
+  .kit-header-menu-toggle ~ .kit-header-account {
+    margin-left: 0;
+  }
+
+  .kit-header-navigation {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    right: 18px;
+    left: 18px;
+    display: none;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    padding: var(--kit-space-3);
+    border: 1px solid var(--kit-header-border);
+    border-radius: var(--kit-radius-lg);
+    background: var(--kit-header-surface);
+    box-shadow: var(--kit-shadow-menu);
+  }
+
+  .kit-header-navigation--open {
+    display: grid;
+    gap: var(--kit-space-2);
+  }
+
+  .kit-header .kit-header-navigation .kit-header-nav-button {
+    min-height: var(--kit-control-height-lg);
+    padding: 0 var(--kit-space-4);
+    border-radius: var(--kit-radius-md);
+    text-align: left;
+  }
+
+  .kit-header
+    .kit-header-navigation
+    .kit-header-nav-button[aria-current="page"] {
+    background: var(--kit-header-control);
+  }
+}
+
+@media (pointer: coarse) {
+  .kit-header .kit-header-nav-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .kit-header .kit-profile-menu-trigger {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    margin: 6px;
+  }
+
+  .kit-header .kit-profile-menu-trigger::after {
+    position: absolute;
+    inset: -6px;
+    content: "";
+  }
+}

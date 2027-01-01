@@ -1,0 +1,96 @@
+/*
+ * The standard look of every application: colors, type, sizes, spacing, radii
+ * and shadows. A project overrides tokens in app/kit-theme.css.
+ *
+ * Text colors keep 4.5:1 and control borders 3:1 (WCAG 2.2, 1.4.3 and 1.4.11).
+ * Media queries cannot read variables: use width <= 560px (phone) and
+ * width <= 820px (narrow).
+ */
+:where(:root) {
+  --kit-accent: #5b4be7;
+  --kit-accent-hover: #4e3ed2;
+  --kit-border-1: #f0f0f4;
+  --kit-border-2: #e6e6ec;
+  --kit-border-3: #d9d9e2;
+  --kit-border-4: rgb(30 41 59 / 20%);
+  --kit-border-control: #8a8b97;
+  --kit-border-focus: #5b4be7;
+  --kit-border-hover: rgb(79 70 229 / 32%);
+  --kit-control-height-lg: 44px;
+  --kit-control-height-md: 32px;
+  --kit-control-height-sm: 32px;
+  --kit-danger-bg: #fadde0;
+  --kit-danger-bg-hover: #f6ced2;
+  --kit-danger-border: #e8959e;
+  --kit-danger-text: #a11d33;
+  --kit-disabled-bg: #f0f0f4;
+  --kit-disabled-border: rgb(30 41 59 / 6%);
+  --kit-empty-bg: #f0f0f4;
+  --kit-focus-ring: rgb(79 70 229 / 16%);
+  --kit-font:
+    inter, ui-sans-serif, system-ui, -apple-system, blinkmacsystemfont,
+    "Segoe UI", sans-serif;
+  --kit-font-size-base: 0.875rem;
+  --kit-font-size-body: 0.875rem;
+  --kit-font-size-brand: 1.125rem;
+  --kit-font-size-caption: 0.75rem;
+  --kit-font-size-dialog: 1.25rem;
+  --kit-font-size-display: 4.5rem;
+  --kit-font-size-heading-sm: 1.125rem;
+  --kit-font-size-label: 0.875rem;
+  --kit-font-size-lg: 0.875rem;
+  --kit-font-size-md: 0.75rem;
+  --kit-font-size-page: 1.5rem;
+  --kit-font-size-section: 1rem;
+  --kit-font-weight-bold: 600;
+  --kit-font-weight-control: 600;
+
+  /* Not 500: Segoe UI has none, and Firefox then draws it as regular. */
+  --kit-font-weight-medium: 600;
+  --kit-font-weight-regular: 500;
+  --kit-font-weight-semibold: 600;
+  --kit-page-bg: #fcfcfd;
+  --kit-radius-2xl: 20px;
+  --kit-radius-full: 999px;
+  --kit-radius-lg: 10px;
+  --kit-radius-md: 8px;
+  --kit-radius-sm: 6px;
+  --kit-radius-xl: 14px;
+  --kit-shadow-cell: 0 1px 2px rgb(31 41 55 / 8%);
+  --kit-shadow-menu: 0 14px 36px rgb(31 41 55 / 18%);
+  --kit-shadow-panel: 0 8px 30px rgb(36 37 49 / 8%);
+  --kit-shadow-section: 0 6px 24px rgb(36 37 49 / 6%);
+  --kit-scrim: rgb(29 36 48 / 28%);
+  --kit-space-0: 2px;
+  --kit-space-1: 4px;
+  --kit-space-2: 8px;
+  --kit-space-3: 12px;
+  --kit-space-4: 16px;
+  --kit-space-5: 24px;
+  --kit-space-6: 32px;
+  --kit-success-bg: #d9f0e2;
+  --kit-success-bg-hover: #cae9d6;
+  --kit-success-border: #8fc9a6;
+  --kit-success-text: #17663f;
+  --kit-neutral-bg: #e6e6ed;
+  --kit-neutral-border: #b4b5c1;
+  --kit-neutral-text: #45464f;
+  --kit-surface-1: #fff;
+  --kit-surface-2: #fff;
+  --kit-surface-3: #f6f6f8;
+  --kit-surface-4: #f0f0f4;
+  --kit-surface-5: #eeecfe;
+  --kit-surface-input: #fff;
+  --kit-surface-popover: #fff;
+  --kit-text-faint: #6c6d7a;
+  --kit-text-inverse: #fff;
+  --kit-text-muted: #676875;
+  --kit-text-primary: #24252b;
+  --kit-text-secondary: #4a4b57;
+  --kit-transition-fast: 120ms ease;
+  --kit-warning-bg: #fff0b8;
+  --kit-warning-border: rgb(217 119 6 / 42%);
+  --kit-warning-text: #95630e;
+}
+
+/* A finger needs a larger target than a mouse pointer. */

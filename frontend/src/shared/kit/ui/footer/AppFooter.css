@@ -1,0 +1,52 @@
+/* The line spans the window; the content lines up with the page above it. */
+.kit-footer {
+  width: 100%;
+  border-top: 1px solid var(--kit-border-2);
+  color: var(--kit-text-faint);
+  font-size: var(--kit-font-size-body);
+}
+
+/* Equal side columns keep the copyright in the middle, whatever the links take. */
+.kit-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--kit-space-2) var(--kit-space-4);
+  max-width: var(--kit-page-width);
+  margin: 0 auto;
+  padding: var(--kit-space-4) var(--kit-page-padding);
+}
+
+.kit-footer__inner > span {
+  grid-column: 2;
+}
+
+.kit-footer__links {
+  grid-column: 3;
+  justify-content: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kit-space-1) var(--kit-space-5);
+}
+
+.kit-footer__links a {
+  color: var(--kit-text-muted);
+  text-decoration: none;
+}
+
+.kit-footer__links a:hover {
+  color: var(--kit-text-primary);
+  text-decoration: underline;
+}
+
+/* A phone has no room for one line: links first, then the copyright. */
+@media (width <= 560px) {
+  .kit-footer__inner {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .kit-footer__links {
+    justify-content: center;
+  }
+}
