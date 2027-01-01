@@ -1,0 +1,21 @@
+.kit-disclosure-button {
+  gap: var(--kit-space-2);
+}
+
+.kit-disclosure-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+[aria-expanded="true"] > .kit-disclosure-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.kit-button.kit-disclosure-button[aria-expanded="true"] {
+  border-color: var(--kit-accent);
+  background: var(--kit-surface-5);
+  color: var(--kit-accent);
+}

@@ -1,0 +1,48 @@
+# Docker's local driver rotates and compresses container logs.
+x-logging: &default-logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+# Every service joins this one network and reaches the others by service name.
+networks:
+  default:
+    driver: bridge
+    name: 0-${COMPOSE_PROJECT_NAME:-facet-lab-local}
+
+services:
+  frontend:
+    logging: *default-logging
+    cpus: "${FRONTEND_CPUS:-0.25}"
+    mem_limit: "${FRONTEND_MEM_LIMIT:-128m}"
+    profiles: [ci, local]
+    image: ${FRONTEND_IMAGE:-facet-lab-frontend:local}
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      target: production
+      args:
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  frontend_tests:
+    logging: *default-logging
+    cpus: "${FRONTEND_TESTS_CPUS:-2.0}"
+    mem_limit: "${FRONTEND_TESTS_MEM_LIMIT:-2g}"
+    profiles: [ci]
+    image: ${FRONTEND_TESTS_IMAGE:-facet-lab-frontend-tests:local}
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      target: test
+    restart: "no"

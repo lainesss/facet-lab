@@ -1,0 +1,114 @@
+/* Standard text fields. Zero specificity, so any project rule overrides them. */
+@import url("../theme/theme.css");
+
+/* Before the field rules: the font shorthand would reset their line height. */
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--kit-control-height-md);
+  padding: var(--kit-space-2) var(--kit-space-3);
+  border: 1px solid var(--kit-border-control);
+  border-radius: var(--kit-radius-md);
+  outline: none;
+  background: var(--kit-surface-input);
+  color: var(--kit-text-primary);
+  font-size: var(--kit-font-size-body);
+  line-height: 1.2;
+}
+
+.kit-input--small {
+  height: var(--kit-control-height-sm);
+  min-height: var(--kit-control-height-sm);
+}
+
+.kit-input--large {
+  height: var(--kit-control-height-lg);
+  min-height: var(--kit-control-height-lg);
+}
+
+/* A one-line field is as tall as a button and a select beside it. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  padding-block: var(--kit-space-1);
+}
+
+:where(textarea) {
+  min-height: 84px;
+  resize: vertical;
+}
+
+:where(input, textarea):where(:focus-visible) {
+  border-color: var(--kit-border-focus);
+  box-shadow: 0 0 0 3px var(--kit-focus-ring);
+}
+
+:where(input, textarea):where([aria-invalid="true"]) {
+  border-color: var(--kit-danger-text);
+  box-shadow: 0 0 0 3px var(--kit-danger-bg);
+}
+
+:where(input, textarea):where(:disabled) {
+  border-color: var(--kit-disabled-border);
+  background: var(--kit-disabled-bg);
+  color: var(--kit-text-faint);
+}
+
+:where(input)::placeholder,
+:where(textarea)::placeholder {
+  color: var(--kit-text-faint);
+}
+
+/* A labelled field. */
+.kit-field {
+  position: relative;
+  display: grid;
+  gap: var(--kit-space-2);
+  min-width: 0;
+}
+
+/* One look and one line height for every label, whatever element holds it. */
+
+/* .kit-label is for what cannot be a field: a legend, a term, a caption. */
+.kit-label,
+.kit-field > label,
+.kit-field > span:not(.kit-validation-indicator) {
+  display: block;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-label);
+  font-weight: var(--kit-font-weight-medium);
+  line-height: 1.35;
+}
+
+.kit-field > small {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--kit-text-faint);
+  font-size: var(--kit-font-size-caption);
+  line-height: 1.35;
+}
+
+.kit-field--inline {
+  display: flex;
+  align-items: center;
+}
+
+.kit-field > span > small {
+  font-weight: var(--kit-font-weight-regular, 400);
+}
+
+.kit-control {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+
+.kit-control > .kit-field-validation {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 10px;
+  margin-block: auto;
+}

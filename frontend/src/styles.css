@@ -1,0 +1,820 @@
+@import url("./ui/controls.css");
+@import url("./inspector/styles.css");
+
+/* Desktop only: the narrowest layout is half of a full HD screen. */
+body {
+  min-width: 880px;
+
+  /* Column names and identifiers. */
+  --mono: ui-monospace, sfmono-regular, consolas, monospace;
+}
+
+.preset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* The window holds the header, the three columns and the footer. */
+div:has(> .workspace) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.workspace {
+  position: relative;
+  display: grid;
+
+  /* The same limits as the panel resizers; a saved width may exceed a small window. */
+  --left: clamp(180px, var(--left-width, 220px), max(180px, 28vw));
+  --right: clamp(240px, var(--right-width, 280px), max(240px, 34vw));
+
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.entity-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: min(25vh, 220px);
+  background: rgb(248 250 252 / 72%);
+  cursor: wait;
+}
+
+.entity-loading[hidden] {
+  display: none;
+}
+
+.entity-loading-card {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-surface-1);
+  box-shadow: 0 8px 30px rgb(15 23 42 / 12%);
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-body);
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 3px solid var(--kit-surface-5);
+  border-top-color: var(--kit-accent);
+  border-radius: 50%;
+  animation: loading-spin 0.8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.stacked-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stacked-field label {
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+/* One line: the file, its preset, then saving; it wraps only when too narrow. */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* A fixed width, so the row does not jump as the status text changes. */
+.file-summary {
+  flex: 0 1 220px;
+  min-width: 130px;
+}
+
+.file-summary p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A reason for a failure is read in full. */
+.file-summary p[data-kind="error"] {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.file-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.top-bar .stacked-field {
+  flex: 1 1 130px;
+  max-width: 240px;
+}
+
+.top-bar .ui-select {
+  width: 100%;
+}
+
+.override-actions {
+  margin-left: auto;
+}
+
+.chart-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chart-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.kit-footer__inner {
+  max-width: none;
+  padding-block: 8px;
+  font-size: var(--kit-font-size-caption);
+}
+
+.panel-resizer {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.panel-resizer[data-side="left"] {
+  left: calc(var(--left) - 4px);
+}
+
+.panel-resizer[data-side="right"] {
+  right: calc(var(--right) - 4px);
+}
+
+.panel-resizer:hover,
+.panel-resizer:focus-visible,
+.panel-resizer:active {
+  background: linear-gradient(
+    to right,
+    transparent 3px,
+    var(--kit-accent) 3px 5px,
+    transparent 5px
+  );
+  outline: none;
+}
+
+.sidebar {
+  padding: 10px;
+  background: var(--kit-surface-1);
+}
+
+.editor-sidebar {
+  padding: 12px;
+  border-left: 1px solid var(--kit-border-2);
+  background: var(--kit-surface-3);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.content {
+  min-width: 0;
+  overflow: auto;
+  padding: 12px;
+  container-type: inline-size;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  color: var(--kit-text-secondary);
+}
+
+.count {
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--kit-text-secondary);
+  background: var(--kit-border-2);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.muted {
+  margin: 0;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  line-height: 1.45;
+}
+
+.entity-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.entity-button {
+  overflow: hidden;
+  min-height: var(--kit-control-height-sm);
+  border: 1px solid transparent;
+  border-radius: var(--kit-radius-sm);
+  padding: 6px 8px;
+  color: var(--kit-text-secondary);
+  background: transparent;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--kit-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.entity-button:hover {
+  color: var(--kit-accent);
+  border-color: var(--kit-border-hover);
+  background: var(--kit-surface-5);
+}
+
+.entity-button.is-selected {
+  color: var(--kit-accent);
+  border-color: var(--kit-border-hover);
+  background: var(--kit-surface-5);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.empty-state {
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+}
+
+.status {
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+  font-size: var(--kit-font-size-body);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.status[data-kind="success"] {
+  color: var(--kit-success-text);
+}
+
+.status[data-kind="error"] {
+  color: var(--kit-danger-text);
+}
+
+.status[data-kind="loading"] {
+  color: var(--kit-accent);
+}
+
+.chart-panel {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--kit-surface-1);
+}
+
+.chart-tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chart-panel.is-box-zoom-active {
+  cursor: crosshair;
+}
+
+.chart-panel.is-pan-active {
+  cursor: grab;
+}
+
+.chart-panel.is-pan-active:active {
+  cursor: grabbing;
+}
+
+.chart-panel.is-pan-active canvas {
+  cursor: grab !important;
+}
+
+.chart-panel.is-pan-active:active canvas {
+  cursor: grabbing !important;
+}
+
+.chart-panel.is-box-zoom-active canvas {
+  cursor: crosshair !important;
+}
+
+/* A column of icons beside the chart that stays in view while it scrolls. */
+.chart-tools {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 3px;
+  position: sticky;
+  top: 0;
+  padding: 4px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: 8px;
+  background: var(--kit-surface-1);
+}
+
+.chart-tool {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-control-height-sm);
+  height: var(--kit-control-height-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--kit-radius-sm);
+  color: var(--kit-text-muted);
+  background: transparent;
+
+  /* The name stays for screen readers; the tooltip explains the icon. */
+  font-size: 0;
+}
+
+.chart-tool:hover:not(:disabled) {
+  color: var(--kit-text-secondary);
+  background: var(--kit-surface-3);
+}
+
+.chart-tool.is-active {
+  color: var(--kit-accent);
+  background: var(--kit-surface-5);
+}
+
+.chart-tools-divider {
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--kit-border-2);
+}
+
+.chart-panel.is-drawing canvas {
+  cursor: crosshair !important;
+}
+
+#save-notes {
+  margin-bottom: var(--kit-space-2);
+}
+
+#save-notes[hidden] {
+  display: none;
+}
+
+.notes-layer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.note-shape {
+  fill: none;
+  stroke: var(--note-color, #dc2626);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note-shape.is-selected {
+  stroke-width: 3.5;
+}
+
+.note-hit {
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.note-badge {
+  fill: #fff;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.note-badge.has-comment {
+  fill: var(--note-color, #dc2626);
+}
+
+.note-number {
+  fill: var(--note-color, #dc2626);
+  stroke: none;
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.note-number.has-comment {
+  fill: #fff;
+}
+
+.note-editor {
+  position: absolute;
+  z-index: 6;
+  width: 240px;
+  padding: var(--kit-space-2);
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-surface-popover);
+  box-shadow: var(--kit-shadow-menu);
+}
+
+.note-editor[hidden] {
+  display: none;
+}
+
+.note-editor textarea {
+  width: 100%;
+  height: auto;
+  resize: none;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--kit-space-2);
+}
+
+.tooltip-time {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.tooltip-signal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-signal i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tooltip-signal b {
+  margin-left: auto;
+  padding-left: 16px;
+}
+
+.box-zoom-selection {
+  position: absolute;
+  z-index: 5;
+  border: 1.5px solid var(--kit-accent);
+  background: rgb(37 99 235 / 13%);
+  pointer-events: none;
+}
+
+.source-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--kit-border-2);
+  background: var(--kit-surface-3);
+}
+
+.entity-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 180px;
+  padding: 5px;
+  overflow: auto;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-surface-1);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  scrollbar-width: thin;
+}
+
+.preset-dialog {
+  margin: auto;
+  color: var(--kit-text-primary);
+}
+
+.preset-dialog::backdrop {
+  background: var(--kit-scrim);
+}
+
+/* A native dialog centres itself and dims the page in the kit overlay's place. */
+.kit-confirm-dialog {
+  margin: auto;
+  padding: 0;
+  color: var(--kit-text-primary);
+}
+
+.kit-confirm-dialog::backdrop {
+  background: var(--kit-scrim);
+  backdrop-filter: blur(4px);
+}
+
+.preset-dialog form,
+#dataset-fields:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kit-space-2);
+}
+
+.preset-dialog p {
+  margin: 0 0 var(--kit-space-2);
+  color: var(--kit-text-muted);
+}
+
+.preset-dialog h2 {
+  margin-bottom: var(--kit-space-3);
+}
+
+.preset-dialog label {
+  color: var(--kit-text-muted);
+  font-weight: var(--kit-font-weight-medium);
+}
+
+.preset-dialog .dialog-field-label {
+  margin-top: var(--kit-space-2);
+}
+
+.dialog-error {
+  margin: 10px 0 0 !important;
+  color: var(--kit-danger-text) !important;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#dataset-dialog {
+  width: 440px;
+}
+
+.field-control {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.field-control > input,
+.field-control .ui-select {
+  width: 100%;
+}
+
+.field-control [role="combobox"][aria-invalid="true"] {
+  /* The arrow stays at the edge; the kit would push it past the mark. */
+  padding-right: var(--kit-space-3);
+  border-color: var(--kit-danger-border);
+  box-shadow: 0 0 0 3px var(--kit-danger-bg);
+}
+
+.field-control [aria-invalid="true"] .ui-select-value {
+  margin-right: 30px;
+}
+
+.field-control > .kit-validation-indicator {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 11px);
+  right: 10px;
+}
+
+.field-control:has([role="combobox"]) > .kit-validation-indicator {
+  right: 36px;
+}
+
+/* The message stays inside the dialog, above the mark, without any script. */
+.field-control > .kit-validation-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  display: none;
+}
+
+.field-control
+  > .kit-validation-indicator:is(:hover, :focus-visible)
+  + .kit-validation-tooltip {
+  display: block;
+}
+
+/* A tooltip opened as a popover drops the browser's own popover box. */
+.kit-validation-tooltip[popover] {
+  inset: auto;
+}
+
+.field-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.field-warning {
+  color: var(--kit-danger-text);
+  font-size: var(--kit-font-size-caption);
+}
+
+.dataset-time-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--kit-space-2);
+}
+
+.dataset-time-row .ui-select {
+  width: 100%;
+  min-width: 0;
+}
+
+#refresh-dataset-columns {
+  padding-inline: 11px;
+}
+
+.ui-select-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.ui-select-row[hidden] {
+  display: none;
+}
+
+.ui-select-row > .ui-select-option {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-select-settings {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kit-radius-sm);
+  background: transparent;
+  color: var(--kit-text-muted);
+  cursor: pointer;
+}
+
+.ui-select-settings:hover {
+  background: var(--kit-surface-5);
+  color: var(--kit-text-primary);
+}
+
+.ui-select-add {
+  flex: none;
+}
+
+#retry-dataset {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#remove-dataset {
+  margin-right: auto;
+}
+
+#dataset-dialog .dataset-column-status {
+  margin: 0;
+  min-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.dataset-column-status[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 2px solid var(--kit-border-3);
+  border-top-color: var(--kit-accent);
+  border-radius: 50%;
+  animation: loading-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataset-column-status[aria-busy="true"]::before {
+    animation: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--kit-accent);
+  background: rgb(239 246 255 / 92%);
+  color: var(--kit-accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.drop-overlay[hidden] {
+  display: none;
+}
+
+/* The kit modal sets its own display, which would reveal a closed dialog. */
+dialog.kit-modal:not([open]) {
+  display: none;
+}
+
+.preset-unsaved {
+  color: var(--kit-danger-text);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.chart-panel.is-commenting .chart-values {
+  display: none !important;
+}
+
+/* The kit draws these alike; the colour says which one saves and which destroy. */
+.top-bar:has(#preset-unsaved:not([hidden])) #save-all:not(:disabled) {
+  border-color: var(--kit-accent);
+  background: var(--kit-accent);
+  color: var(--kit-surface-1);
+}
+
+.kit-button--danger-quiet:not(:disabled) {
+  color: var(--kit-danger-text);
+}
+
+.kit-confirm-content h2 {
+  font-size: var(--kit-font-size-dialog);
+  letter-spacing: normal;
+}
+
+/* Too narrow for the full button names in one line: their tooltips keep them. */
+@container (max-width: 1150px) {
+  .wide-only {
+    display: none;
+  }
+
+  .top-bar {
+    gap: 6px;
+  }
+
+  .top-bar .kit-button {
+    padding-inline: 8px;
+  }
+
+  .file-summary {
+    flex-basis: 170px;
+    margin-right: 0;
+  }
+}

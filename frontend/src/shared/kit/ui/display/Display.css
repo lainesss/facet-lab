@@ -1,0 +1,99 @@
+/* Small shared blocks: labels, chips, empty states. */
+@import url("../theme/theme.css");
+
+.kit-subpanel {
+  padding: var(--kit-space-4);
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-surface-2);
+}
+
+.kit-eyebrow {
+  display: block;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-bold);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kit-section-title {
+  margin: 0;
+  color: var(--kit-text-primary);
+  font-size: var(--kit-font-size-section);
+  font-weight: var(--kit-font-weight-semibold);
+  line-height: 1.3;
+}
+
+.kit-section-meta {
+  display: block;
+  margin: var(--kit-space-1) 0 0;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-medium);
+  line-height: 1.35;
+}
+
+.kit-chip {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 22px;
+  padding: var(--kit-space-1) var(--kit-space-2);
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-full);
+  background: var(--kit-surface-3);
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kit-empty-state {
+  display: grid;
+  gap: var(--kit-space-2);
+  place-content: center;
+  min-height: 96px;
+  padding: var(--kit-space-4);
+  border: 1px dashed var(--kit-border-3);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-surface-2);
+  text-align: center;
+}
+
+.kit-empty-state > :is(h3, h4, strong) {
+  margin: 0;
+  color: var(--kit-text-primary);
+}
+
+.kit-empty-state > :is(p, span) {
+  margin: 0;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  line-height: 1.45;
+}
+
+/* The same message as one quiet line, for inside a card. */
+.kit-empty-line {
+  margin: 0;
+  padding: var(--kit-space-4);
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-body);
+}
+
+/* The number of an item in an ordered list. */
+.kit-position {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-empty-bg);
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-bold);
+}

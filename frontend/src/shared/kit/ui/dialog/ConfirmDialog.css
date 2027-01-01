@@ -1,0 +1,66 @@
+.kit-confirm-overlay {
+  position: fixed;
+  z-index: 3000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--kit-scrim);
+  backdrop-filter: blur(4px);
+}
+
+.kit-confirm-dialog {
+  width: min(100%, 460px);
+  overflow: hidden;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-xl);
+  background: var(--kit-surface-1);
+  box-shadow: var(--kit-shadow-panel);
+}
+
+.kit-confirm-content {
+  padding: 22px 24px 20px;
+}
+
+.kit-confirm-content h2 {
+  margin: 0 0 9px;
+  color: var(--kit-text-primary);
+  font-size: var(--kit-font-size-heading-sm);
+  font-weight: var(--kit-font-weight-bold);
+  letter-spacing: -0.025em;
+}
+
+.kit-confirm-content p {
+  margin: 0;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-base);
+  line-height: 1.55;
+}
+
+.kit-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--kit-border-2);
+  background: var(--kit-surface-2);
+}
+
+@media (width <= 560px) {
+  .kit-confirm-overlay {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .kit-confirm-dialog {
+    width: 100%;
+  }
+
+  .kit-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .kit-confirm-actions .kit-button {
+    width: 100%;
+  }
+}

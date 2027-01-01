@@ -1,0 +1,92 @@
+.kit-validation-indicator {
+  position: relative;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--kit-danger-border);
+  border-radius: 6px;
+  background: var(--kit-danger-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+  color: var(--kit-text-inverse);
+  font-size: var(--kit-font-size-body);
+  font-weight: var(--kit-font-weight-bold);
+  line-height: 1;
+  cursor: help;
+  animation: kit-validation-pop 180ms ease-out;
+}
+
+.kit-validation-indicator:focus-visible {
+  outline: 2px solid var(--kit-danger-border);
+  outline-offset: 2px;
+}
+
+/*
+ * ValidationTooltip remains layout-neutral inside ordinary form labels.
+ * The label is the positioning context; pages must not provide local
+ * validation-indicator positioning or visual styles.
+ */
+label > .kit-validation-indicator {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: calc((var(--kit-control-height-md) - 22px) / 2);
+}
+
+/*
+ * Custom select triggers already reserve space for their own arrow.
+ * Keep the shared validation indicator clear of that control.
+ */
+label:has(.kit-select__trigger) > .kit-validation-indicator {
+  right: 36px;
+}
+
+@keyframes kit-validation-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kit-validation-tooltip {
+  --validation-border: var(--kit-danger-border, #e11d48);
+  --validation-text: var(--kit-danger-text, #be123c);
+  --validation-shadow: var(--kit-shadow-section, 0 8px 24px rgb(0 0 0 / 16%));
+
+  position: fixed;
+  z-index: 20000;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--validation-border);
+  border-radius: 9px;
+  background: var(--kit-surface-popover);
+  box-shadow: var(--validation-shadow);
+  color: var(--validation-text);
+  font-family: var(--kit-font);
+  font-size: var(--kit-font-size-caption);
+  font-style: normal;
+  font-weight: var(--kit-font-weight-regular);
+  line-height: 1.35;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.kit-validation-tooltip--neutral {
+  --validation-border: var(--kit-border-2);
+  --validation-text: var(--kit-text-primary);
+  --validation-shadow: var(--kit-shadow-menu);
+}

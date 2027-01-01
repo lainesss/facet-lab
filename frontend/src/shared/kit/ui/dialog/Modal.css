@@ -1,0 +1,57 @@
+.kit-modal-overlay {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  place-items: center;
+  padding: var(--kit-space-3);
+  background: var(--kit-scrim);
+}
+
+.kit-modal {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 460px);
+  max-height: 100%;
+  align-content: start;
+  gap: var(--kit-space-3);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-2xl);
+  background: var(--kit-surface-2);
+  box-shadow: var(--kit-shadow-panel);
+}
+
+.kit-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kit-space-3);
+}
+
+.kit-modal h2 {
+  margin: 0;
+  font-size: var(--kit-font-size-dialog);
+}
+
+.kit-modal-heading h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kit-modal-heading-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kit-space-3);
+}
+
+.kit-modal-status {
+  flex: none;
+  color: var(--kit-text-muted);
+}

@@ -1,0 +1,54 @@
+/* Standard page basics. Zero specificity, so any project rule overrides them. */
+@import url("./theme.css");
+@import url("./fonts/inter.css");
+@import url("../layout/Layout.css");
+@import url("../field/Field.css");
+@import url("../display/Display.css");
+
+:where(*) {
+  box-sizing: border-box;
+}
+
+:where(:root) {
+  color-scheme: light;
+  color: var(--kit-text-primary);
+  font-family: var(--kit-font);
+  font-weight: var(--kit-font-weight-regular);
+}
+
+:where(body) {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--kit-page-bg);
+  font-size: var(--kit-font-size-body);
+  line-height: 1.5;
+
+  /* A long word breaks instead of widening the page. */
+  overflow-wrap: break-word;
+}
+
+:where(button) {
+  cursor: pointer;
+}
+
+:where(h1, h2, h3) {
+  font-weight: var(--kit-font-weight-semibold);
+  line-height: 1.3;
+}
+
+:where(h1) {
+  font-size: var(--kit-font-size-page);
+}
+
+:where(h2) {
+  font-size: var(--kit-font-size-dialog);
+}
+
+:where(h3) {
+  font-size: var(--kit-font-size-section);
+}
+
+th,
+strong {
+  font-weight: var(--kit-font-weight-bold);
+}

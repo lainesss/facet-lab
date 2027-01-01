@@ -1,0 +1,14 @@
+[git]
+remote = "origin"
+main = "main"
+
+[checks]
+commands = [
+  { name = "Pre-commit", command = "pre-commit run --all-files", retries = 1 },
+  { name = "Frontend tests", command = 'pwsh -NoProfile -Command "npm --prefix frontend run test"', retries = 0 },
+  { name = "Validation", command = "pwsh -NoProfile -File deploy/validation/validate.ps1 -Mode all", retries = 0 },
+]
+
+[release]
+policy = "calver"
+prefix = "v"

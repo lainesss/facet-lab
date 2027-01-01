@@ -1,0 +1,51 @@
+# Deployment environments (ci/local examples are intentionally tracked)
+.env.prod
+.env.prod.*
+!.env.prod.example
+
+# Editor settings
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local environment
+/.env
+/.env.*
+!/.env.example
+!/.env.template
+/frontend/.env
+/frontend/.env.*
+!/frontend/.env.example
+!/frontend/.env.template
+
+# Logs
+*.log
+
+# Local caches
+.cache/
+__pycache__/
+/frontend/.vite/
+
+# Claude Code rules and settings
+/.claude/
+
+# Frontend dependencies
+/frontend/node_modules/
+
+# Frontend build output
+/frontend/*.tsbuildinfo
+/frontend/dist/
+
+# Frontend test output
+/frontend/coverage/
+/frontend/playwright-report/
+/frontend/test-results/
+
+# npm cache
+/frontend/.npm/
+
+# Scratch files that never belong in Git, in any folder
+sandbox/

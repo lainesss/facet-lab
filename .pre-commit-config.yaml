@@ -1,0 +1,122 @@
+exclude: "\\.bat$"
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace                             # Remove spaces at line ends.
+      - id: end-of-file-fixer                               # End each file with one newline.
+      # Use one line ending style.
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml                                      # Parse YAML files.
+      - id: check-json                                      # Parse JSON files.
+      - id: check-toml                                      # Parse TOML files.
+      - id: check-case-conflict                             # Find names that differ only in letter case.
+      - id: check-merge-conflict                            # Find leftover merge conflict markers.
+      # Block large new files.
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-executables-have-shebangs                 # Require a shebang in executable files.
+      - id: check-shebang-scripts-are-executable            # Require the executable bit on scripts.
+      - id: detect-private-key                              # Block committed private keys.
+      # Block direct commits to protected branches.
+      - id: no-commit-to-branch
+        args: [--branch=main, --branch=master]
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.45.0
+    hooks:
+      # Check Markdown structure and style.
+      - id: markdownlint
+        files: \.md$
+        args: [--config, .markdownlint.json]
+
+  - repo: https://github.com/tcort/markdown-link-check
+    rev: v3.11.2
+    hooks:
+      # Find broken links in Markdown.
+      - id: markdown-link-check
+        files: \.md$
+        args: [-q, -c, .markdown-link-check.json]
+
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      # Check YAML syntax and style.
+      - id: yamllint
+        args: [-c, .yamllint.yaml]
+        files: \.ya?ml$
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      # Find bugs in shell scripts.
+      - id: shellcheck
+        args: [-x, -e, SC1090, -e, SC1091]                  # Skip sourced files it cannot find.
+        files: \.sh$
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.29.0
+    hooks:
+      - id: gitleaks                                        # Block committed secrets.
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.7
+    hooks:
+      # Check GitHub Actions workflows.
+      - id: actionlint
+        files: ^\.github/workflows/.*\.ya?ml$
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.14.0
+    hooks:
+      # Check Dockerfiles.
+      - id: hadolint-docker
+        files: (^|/)(Dockerfile.*|.*\.Dockerfile)$
+
+  - repo: local
+    hooks:
+      # Forbid long dashes in text files.
+      - id: no-long-dash
+        name: no long dash
+        language: pygrep
+        entry: '\xe2\x80[\x93\x94]'                         # Long dashes, as UTF-8 bytes.
+        types: [text]
+
+  - repo: local
+    hooks:
+      # Lint and fix JavaScript and TypeScript.
+      - id: frontend-eslint
+        name: frontend eslint
+        entry: npm --prefix frontend run lint:fix
+        language: system
+        pass_filenames: false
+        require_serial: true
+        files: ^frontend/(src/.*\.[cm]?[jt]sx?$|.*\.config\.mjs$|vite\.config\.ts$|tsconfig.*\.json$|package(-lock)?\.json$)
+
+      # Lint and fix CSS.
+      - id: frontend-stylelint
+        name: frontend stylelint
+        entry: npm --prefix frontend run lint:css:fix
+        language: system
+        pass_filenames: false
+        require_serial: true
+        files: ^frontend/(src/.*\.css$|stylelint\.config\.mjs$|package(-lock)?\.json$)
+
+      # Format frontend files.
+      - id: frontend-prettier
+        name: frontend prettier
+        entry: npm --prefix frontend run format
+        language: system
+        pass_filenames: false
+        require_serial: true
+        files: ^frontend/.*\.(css|html|json|[cm]?[jt]sx?|md|ya?ml)$|^frontend/\.prettierignore$
+
+      # Check TypeScript types.
+      - id: frontend-typecheck
+        name: frontend typecheck
+        entry: npm --prefix frontend run typecheck
+        language: system
+        pass_filenames: false
+        require_serial: true
+        files: ^frontend/(src/.*\.[cm]?tsx?$|vite\.config\.ts$|tsconfig.*\.json$|package(-lock)?\.json$)

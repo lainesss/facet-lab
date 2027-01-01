@@ -1,0 +1,117 @@
+.ui-select {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.ui-select-native {
+  display: none !important;
+}
+
+.ui-select-trigger > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--kit-text-muted);
+}
+
+.ui-select-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-select-popover {
+  margin: 0;
+  overflow: hidden;
+  max-width: none;
+}
+
+.ui-select-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ui-select-popover .ui-select-search {
+  flex: none;
+  width: 100%;
+}
+
+.ui-select-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.ui-select-option {
+  flex: none;
+}
+
+.ui-select-option > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-select-option > svg {
+  flex: none;
+}
+
+.ui-select-empty {
+  margin: 0;
+  padding: 16px 8px;
+  color: var(--kit-text-muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.color-well[type="color"] {
+  width: 34px;
+  height: 32px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--kit-border-3);
+  border-radius: 7px;
+  background: var(--kit-surface-1);
+  cursor: pointer;
+}
+
+.color-well::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-well::-webkit-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+
+.color-well::-moz-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+
+:is(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--kit-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* The kit menu sets its own display, which would reveal a closed popover. */
+.ui-select-popover:not(:popover-open) {
+  display: none;
+}
+
+.ui-select .ui-select-trigger {
+  gap: var(--kit-space-2);
+  padding-right: var(--kit-space-2);
+}

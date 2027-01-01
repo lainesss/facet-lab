@@ -1,0 +1,15 @@
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--kit-danger-border);
+  box-shadow: 0 0 0 3px var(--kit-danger-bg);
+}
+
+/* Room for the validation mark, so that it never covers the text. */
+input[aria-invalid="true"] {
+  padding-inline-end: 40px;
+}
+
+select[aria-invalid="true"] {
+  padding-right: 68px;
+}

@@ -1,0 +1,413 @@
+.layout-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.editor-section + .editor-section {
+  padding-top: 16px;
+  border-top: 1px solid var(--kit-border-2);
+}
+
+.panel-card {
+  margin-top: 10px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-surface-1);
+  overflow: hidden;
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.panel-card-header::-webkit-details-marker {
+  display: none;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+}
+
+.panel-heading > svg {
+  color: var(--kit-text-muted);
+  flex: none;
+}
+
+.panel-number {
+  flex: none;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  margin-right: 2px;
+}
+
+.panel-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.panel-caption strong,
+.panel-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kit-text-muted);
+}
+
+.panel-subtitle {
+  color: var(--kit-text-muted);
+  font-family: var(--mono);
+  font-size: var(--kit-font-size-caption);
+}
+
+.panel-card:not([open]) .panel-heading > svg {
+  transform: rotate(-90deg);
+}
+
+.panel-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.inspector-icon,
+.marker-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kit-radius-sm);
+  color: var(--kit-text-muted);
+  background: transparent;
+}
+
+.inspector-icon:hover:not(:disabled) {
+  color: var(--kit-text-secondary);
+  background: var(--kit-surface-4);
+}
+
+.inspector-icon.danger:hover,
+.marker-remove:hover {
+  color: var(--kit-danger-text);
+  background: var(--kit-danger-bg);
+}
+
+.panel-card-body {
+  padding: 12px;
+  border-top: 1px solid var(--kit-border-2);
+}
+
+.panel-basic-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px;
+  gap: 10px;
+}
+
+.panel-card label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  text-transform: none;
+}
+
+.panel-card label input,
+.panel-card label > .ui-select {
+  margin-top: 4px;
+}
+
+.panel-card input:not([type="color"]) {
+  padding-inline: 9px;
+  border-color: var(--kit-border-3);
+  border-radius: var(--kit-radius-md);
+  height: var(--kit-control-height-md);
+}
+
+.series-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 15px 0 10px;
+}
+
+.series-list .control-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1px;
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.series-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: 8px;
+  background: var(--kit-surface-3);
+}
+
+.signal-source-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--kit-control-height-md) 24px;
+  grid-column: 1 / -1;
+  align-items: end;
+  gap: 6px;
+}
+
+.signal-source-row .ui-select-value {
+  font-family: var(--mono);
+  font-size: var(--kit-font-size-caption);
+}
+
+.signal-source-row .color-well {
+  height: var(--kit-control-height-md);
+  width: var(--kit-control-height-md);
+}
+
+.signal-source-row .inspector-icon {
+  margin-bottom: 4px;
+}
+
+.signal-name-field {
+  grid-column: 1 / -1;
+}
+
+.signal-appearance {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid var(--kit-border-2);
+}
+
+.signal-appearance > summary {
+  display: flex;
+  align-items: center;
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  cursor: pointer;
+  list-style: none;
+  gap: 6px;
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.signal-appearance > summary::-webkit-details-marker {
+  display: none;
+}
+
+.signal-appearance:not([open]) > summary svg {
+  transform: rotate(-90deg);
+}
+
+.signal-appearance-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.signal-appearance-fields > label:last-child {
+  grid-column: 1 / -1;
+}
+
+.add-signal-button {
+  width: 100%;
+}
+
+.marker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.marker-card {
+  padding: 10px 11px 11px;
+  border: 1px solid var(--kit-border-2);
+  border-radius: 8px;
+  background: var(--kit-surface-1);
+}
+
+.marker-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.marker-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--kit-text-secondary);
+  cursor: pointer;
+}
+
+.marker-toggle input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--kit-accent);
+  cursor: pointer;
+}
+
+.marker-toggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.marker-card-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--kit-control-height-md);
+  align-items: end;
+  gap: 10px;
+}
+
+.marker-card-fields label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.marker-card-fields label > span {
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+}
+
+.marker-name-field input {
+  height: 32px;
+  padding-inline: 8px;
+  border-radius: var(--kit-radius-md);
+}
+
+.marker-card.is-disabled {
+  background: var(--kit-surface-3);
+}
+
+.marker-card.is-disabled .marker-toggle span {
+  color: var(--kit-text-muted);
+}
+
+/* The two things that can be added look alike and sit together. */
+.add-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-actions > .kit-button,
+.add-actions [role="combobox"] {
+  width: 100%;
+}
+
+.add-actions .ui-select {
+  width: 100%;
+}
+
+.add-actions .ui-select-value {
+  flex: 1;
+  text-align: center;
+}
+
+.layout-editor .editor-section > .panel-card:first-child {
+  margin-top: 0;
+}
+
+.marker-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--kit-text-secondary);
+  font-size: var(--kit-font-size-caption);
+  font-weight: var(--kit-font-weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.marker-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.marker-group > summary .count {
+  margin-left: auto;
+}
+
+.marker-group:not([open]) > summary svg {
+  transform: rotate(-90deg);
+}
+
+.marker-group > .marker-list {
+  margin-top: 8px;
+}
+
+/* As much room left of the label as the list arrow takes on its right. */
+.add-actions .ui-select [role="combobox"] {
+  padding-left: 32px;
+  padding-right: 8px;
+}
+
+/* The card header is narrow: the arrows are the size of the bin beside them. */
+.panel-card .kit-button.kit-button--arrow.kit-button--small {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+
+.panel-card .kit-button--arrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+.marker-card-fields .color-well {
+  width: var(--kit-control-height-md);
+  height: var(--kit-control-height-md);
+}
+
+.inspector-empty {
+  margin: 8px 0;
+  color: var(--kit-text-muted);
+  font-size: var(--kit-font-size-caption);
+  line-height: 1.6;
+}
+
+.color-well {
+  border-radius: var(--kit-radius-md);
+}
+
+.signal-source-row label .color-well {
+  display: block;
+  margin-top: 4px;
+}

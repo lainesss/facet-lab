@@ -1,0 +1,10 @@
+/*
+ * The theme of the shared components (header, sign-in screen, controls).
+ * Point the --kit-* tokens at this project's own tokens; anything left out
+ * keeps the standard value from shared/kit/ui/theme.css. For example:
+ *
+ * :root {
+ *   --kit-accent: var(--ui-accent);
+ *   --kit-font: var(--ui-font);
+ * }
+ */
