@@ -6,6 +6,8 @@ A local chart viewer for folders of CSV and Parquet files. Everything runs in th
 browser: files are read where they lie, nothing is uploaded, and source files are
 never changed. Missing values stay as gaps.
 
+Try it at <https://lainesss.github.io/facet-lab/>.
+
 ## Requirements
 
 - Node.js 24.15 through 24.x. On Windows `scripts/start.bat` installs it into `frontend/.cache/`

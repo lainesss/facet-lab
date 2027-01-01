@@ -81,5 +81,6 @@ test("opens a folder, plots an entity, saves a preset and restores it", async ({
     (await page.request.get(new URL(file, page.url()).href)).text();
   expect(await text("third-party-licenses.txt")).toContain("Apache License");
   expect(await text("third-party-notices.txt")).toContain("SIL OPEN FONT");
+  expect(await text("third-party-notices.txt")).toContain("Cole Bemis");
   expect(errors).toEqual([]);
 });
